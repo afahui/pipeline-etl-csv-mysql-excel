@@ -42,3 +42,21 @@ Como as metas só cobrem o primeiro trimestre, a comparação com metas usa só 
 Desenvolvimento: Kailanny Muniz e Caio de Campos da Silva.
 
 Trabalho entregue em grupo com João Felix Gonçalves de Oliveira, Juan Bernardo Ramalho Rocha e Lucas Fernandes Affonso.
+
+---
+
+## English
+
+ETL pipeline built for the Data Analysis and Big Data course (Computer Science – IBMR, Brazil, 2026), as a group project.
+
+The goal was to combine data from three different sources — a sales CSV, a customer table in MySQL and an Excel spreadsheet with sales targets — into a single base, and then use it to answer three questions: how each region performed against its targets, who the top 5 customers are, and what percentage of the target each region reached.
+
+**How it works**
+
+1. **Extract:** reads the CSV and the Excel file with pandas. Customers come from MySQL; if no server is configured, the script runs the `clientes.sql` dump in an in-memory SQLite database, adapting the SQL dialect with regex.
+2. **Transform:** standardizes dates and text, checks that `valor_venda = quantidade × valor_unitario`, looks for duplicates and sales without a customer, and joins sales with customers (`cliente_id`) and actual sales with targets (`regiao` + `mes`).
+3. **Load:** saves everything to `saida/` — a SQLite database (`dw_vendas.db`), a consolidated spreadsheet, a CSV and the charts.
+
+**Results:** targets only cover January to March 2025, so the comparison uses that period. No region came close: R$ 10,250 in sales against a R$ 88,100 target (11.6%), with the Southeast leading at 25.1%. Over the whole year, 5 of the 10 customers account for 79% of sales.
+
+To run it: `pip install -r requirements.txt` and then `python etl_a3.py`.
